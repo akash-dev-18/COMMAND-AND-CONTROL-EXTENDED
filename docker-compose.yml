@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: c2_backend
+    restart: always
+    volumes:
+      - ./backend:/app  # Dev sync (optional)
+      - c2_data:/app/loot
+    environment:
+      - DATABASE_URL=sqlite:///./c2.db
+
+  frontend:
+    build: ./frontend
+    container_name: c2_frontend
+    restart: always
+    depends_on:
+      - backend
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: c2_tunnel
+    restart: always
+    command: tunnel run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}  # Set this in .env file
+    # Or use command: tunnel --url http://frontend:80
+
+volumes:
+  c2_data:

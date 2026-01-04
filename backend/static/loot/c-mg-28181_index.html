@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My SaaS Landing Page</title>
+    <style>
+        /* Basic Reset & Body Styles */
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+
+        /* Header */
+        header {
+            background: #fff;
+            padding: 20px 0;
+            border-bottom: #ccc 1px solid;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            float: left;
+            margin: 0;
+            color: #333;
+        }
+
+        header nav {
+            float: right;
+            margin-top: 10px;
+        }
+
+        header ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        header li {
+            display: inline;
+            padding: 0 15px;
+        }
+
+        header a {
+            color: #333;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 16px;
+        }
+
+        header a:hover {
+            color: #007bff;
+        }
+
+        /* Hero Section */
+        #hero {
+            background: linear-gradient(to right, #007bff, #0056b3);
+            color: #fff;
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        #hero h2 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        #hero p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            color: #fff;
+            background: #28a745;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #218838;
+        }
+
+        /* Features Section */
+        #features {
+            padding: 50px 0;
+            background: #fff;
+            text-align: center;
+        }
+
+        #features h3 {
+            font-size: 2em;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .feature-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        .feature-item {
+            flex-basis: 30%;
+            padding: 20px;
+            margin: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-item h4 {
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+
+        /* Testimonials Section */
+        #testimonials {
+            background: #e9ecef;
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        #testimonials h3 {
+            font-size: 2em;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .testimonial-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        .testimonial-item {
+            flex-basis: 45%;
+            padding: 20px;
+            margin: 15px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            text-align: left;
+        }
+
+        .testimonial-item p {
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .testimonial-item .author {
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        /* Pricing Section */
+        #pricing {
+            padding: 50px 0;
+            background: #fff;
+            text-align: center;
+        }
+
+        #pricing h3 {
+            font-size: 2em;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .pricing-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .price-card {
+            flex-basis: 30%;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin: 15px;
+            padding: 30px;
+            background: #f9f9f9;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .price-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .price-card h4 {
+            font-size: 1.8em;
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+
+        .price-card .price {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .price-card ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        .price-card ul li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        /* Call to Action Section */
+        #cta {
+            background: #0056b3;
+            color: #fff;
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        #cta h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        #cta p {
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9em;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1, header nav {
+                float: none;
+                text-align: center;
+            }
+
+            header nav ul {
+                display: block;
+                padding-top: 10px;
+            }
+
+            header nav li {
+                display: block;
+                padding: 5px 0;
+            }
+
+            .container {
+                width: 95%;
+            }
+
+            .feature-item, .testimonial-item, .price-card {
+                flex-basis: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>My SaaS</h1>
+            <nav>
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#cta">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="container">
+            <h2>Revolutionize Your Workflow</h2>
+            <p>Our SaaS solution streamlines your operations, boosts productivity, and helps you achieve your goals faster.</p>
+            <a href="#pricing" class="btn">Get Started Today</a>
+        </div>
+    </section>
+
+    <section id="features">
+        <div class="container">
+            <h3>Powerful Features Designed for You</h3>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h4>Intuitive Dashboard</h4>
+                    <p>Access all your important data and tools from a clean, easy-to-use interface.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Real-time Analytics</h4>
+                    <p>Gain valuable insights with live data tracking and comprehensive reports.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Seamless Integration</h4>
+                    <p>Connect effortlessly with your existing tools and services.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>24/7 Support</h4>
+                    <p>Our dedicated team is always here to help you succeed.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Scalable Solutions</h4>
+                    <p>Grow your business without limits with our flexible infrastructure.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Secure & Reliable</h4>
+                    <p>Your data is safe with us, backed by enterprise-grade security.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <div class="container">
+            <h3>What Our Customers Say</h3>
+            <div class="testimonial-grid">
+                <div class="testimonial-item">
+                    <p>"This SaaS has transformed how we do business. The efficiency gains are incredible!"</p>
+                    <p class="author">- Jane Doe, CEO of TechCorp</p>
+                </div>
+                <div class="testimonial-item">
+                    <p>"Excellent support and a truly robust platform. Highly recommend to any growing business."</p>
+                    <p class="author">- John Smith, Founder of Innovate Solutions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing">
+        <div class="container">
+            <h3>Simple & Transparent Pricing</h3>
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <h4>Starter</h4>
+                    <div class="price">$29<span>/month</span></div>
+                    <ul>
+                        <li>5 Users</li>
+                        <li>Basic Features</li>
+                        <li>Email Support</li>
+                        <li>1GB Storage</li>
+                    </ul>
+                    <a href="#" class="btn">Choose Plan</a>
+                </div>
+                <div class="price-card">
+                    <h4>Pro</h4>
+                    <div class="price">$59<span>/month</span></div>
+                    <ul>
+                        <li>20 Users</li>
+                        <li>All Standard Features</li>
+                        <li>Priority Support</li>
+                        <li>10GB Storage</li>
+                    </ul>
+                    <a href="#" class="btn">Choose Plan</a>
+                </div>
+                <div class="price-card">
+                    <h4>Enterprise</h4>
+                    <div class="price">$199<span>/month</span></div>
+                    <ul>
+                        <li>Unlimited Users</li>
+                        <li>All Advanced Features</li>
+                        <li>24/7 Phone Support</li>
+                        <li>Unlimited Storage</li>
+                    </ul>
+                    <a href="#" class="btn">Choose Plan</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cta">
+        <div class="container">
+            <h2>Ready to Get Started?</h2>
+            <p>Join thousands of happy customers and elevate your business today.</p>
+            <a href="#" class="btn">Contact Sales</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 My SaaS. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

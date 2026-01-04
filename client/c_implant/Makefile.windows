@@ -1,0 +1,19 @@
+# Windows Agent Makefile
+# Compile using MinGW cross-compiler
+
+CC = x86_64-w64-mingw32-gcc
+TARGET = obsf_agent_windows.exe
+SOURCES = obsf_agent_windows.c mongoose.c cJSON.c
+INCLUDES = -I.
+LIBS = -lws2_32 -lwinhttp -lgdi32 -lcrypt32 -ladvapi32 -lshlwapi
+CFLAGS = -DMG_ENABLE_LINES=1 -DMG_ENABLE_OPENSSL=1 -DMG_TLS=2 -D_WIN32_WINNT=0x0600
+
+all: $(TARGET)
+
+$(TARGET): $(SOURCES)
+	$(CC) $(CFLAGS) $(INCLUDES) -o $(TARGET) $(SOURCES) $(LIBS)
+
+clean:
+	rm -f $(TARGET) *.o
+
+.PHONY: all clean

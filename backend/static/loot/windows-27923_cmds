@@ -1,0 +1,6 @@
+start "" "C:\Users\<YourUserName>\AppData\Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\LocalCache\Local\WhatsApp.exe"
+
+
+start microsoft.windows.camera:
+
+explorer.exe shell:AppsFolder\5319275A.WhatsAppDesktop_cv1g1gvanyjgm!App

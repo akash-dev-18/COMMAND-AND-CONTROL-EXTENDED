@@ -1,0 +1,36 @@
+# General
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+.env
+
+# Python / Backend
+backend/.venv/
+backend/__pycache__/
+backend/*.pyc
+backend/.env
+backend/c2.db
+backend/c2.db-journal
+backend/downloads/
+backend/loot/
+backend/uv.lock
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.env
+frontend/.env.local
+
+# C / Client Implants
+client/c_implant/*.exe
+client/c_implant/*.o
+client/c_implant/*.bin
+client/c_implant/*.dll
+client/c_implant/resource.res
+
+# VS Code / IDE
+.vscode/
+.idea/
+*.swp
